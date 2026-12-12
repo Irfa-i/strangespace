@@ -10,6 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 import click
 from flask import Flask, g, jsonify, request
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import CONFIG_MAP
 from models import BottleJourney, Message, MessageReply, ModerationLog, db, migrate, utcnow
@@ -42,11 +43,17 @@ def create_app(config_name: str | None = None, config_overrides: dict | None = N
         static_url_path="/static",
     )
 
-    env_key = (config_name or os.getenv("FLASK_ENV") or "development").lower()
+    default_env = (
+        "production"
+        if any(os.getenv(v) for v in ("RENDER", "RAILWAY_ENVIRONMENT", "VERCEL", "DYNO"))
+        else "development"
+    )
+    env_key = (config_name or os.getenv("FLASK_ENV") or default_env).lower()
     cfg_class = CONFIG_MAP.get(env_key, CONFIG_MAP["development"])
     app.config.from_object(cfg_class)
     if config_overrides:
         app.config.update(config_overrides)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
     _configure_logging(app)
 
     db.init_app(app)
@@ -82,6 +89,11 @@ def create_app(config_name: str | None = None, config_overrides: dict | None = N
     def _internal_error(err):
         logging.getLogger("strangerspace").error("Unhandled server error: %s path=%s", type(err).__name__, request.path)
         return jsonify({"success": False, "code": "INTERNAL_ERROR", "message": "An unexpected error occurred."}), 500
+
+    @app.get("/health")
+    @app.get("/api/health")
+    def _health():
+        return jsonify({"status": "ok"}), 200
 
     register_routes(app)
     _register_cli(app)

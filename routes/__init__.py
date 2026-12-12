@@ -26,7 +26,17 @@ def _allowed_origins() -> set[str]:
     configured = set(current_app.config.get("CORS_ALLOWED_ORIGINS") or [])
     host_origin = request.host_url.rstrip("/")
     configured.add(host_origin)
+    if request.host:
+        configured.add(f"https://{request.host}")
+        configured.add(f"http://{request.host}")
     return configured
+
+
+def resolve_cookie_secure() -> bool:
+    configured = current_app.config.get("SESSION_COOKIE_SECURE")
+    if configured is None:
+        return bool(request.is_secure)
+    return bool(configured)
 
 
 def init_request_session() -> None:
@@ -60,7 +70,7 @@ def apply_session_cookie_and_headers(response):
             max_age=current_app.config["ANONYMOUS_SESSION_MAX_AGE"],
             httponly=True,
             samesite=current_app.config["SESSION_COOKIE_SAMESITE"],
-            secure=current_app.config["SESSION_COOKIE_SECURE"],
+            secure=resolve_cookie_secure(),
             path="/",
         )
 

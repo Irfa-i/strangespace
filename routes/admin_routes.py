@@ -6,7 +6,7 @@ from functools import wraps
 from flask import Blueprint, current_app, g, jsonify, redirect, render_template, request, url_for
 
 from models import db
-from routes import check_browser_csrf, handle_domain_error, rate_limited
+from routes import check_browser_csrf, handle_domain_error, rate_limited, resolve_cookie_secure
 from services.admin_service import (
     authenticate_admin,
     delete_message_by_admin,
@@ -95,7 +95,7 @@ def api_admin_login():
         max_age=current_app.config["ADMIN_SESSION_MAX_AGE"],
         httponly=True,
         samesite=current_app.config["SESSION_COOKIE_SAMESITE"],
-        secure=current_app.config["SESSION_COOKIE_SECURE"],
+        secure=resolve_cookie_secure(),
         path="/",
     )
     return resp, 200

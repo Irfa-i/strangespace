@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -14,8 +15,15 @@ load_dotenv(BASE_DIR / ".env")
 
 def _normalize_database_url(raw_url: str | None) -> str:
     if not raw_url:
-        INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
-        db_path = (INSTANCE_DIR / "strangerspace.db").as_posix()
+        try:
+            INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
+            probe = INSTANCE_DIR / ".write_probe"
+            probe.touch()
+            probe.unlink(missing_ok=True)
+            db_path = (INSTANCE_DIR / "strangerspace.db").as_posix()
+        except OSError:
+            # Read-only filesystem fallback (e.g., serverless platforms)
+            db_path = (Path(tempfile.gettempdir()) / "strangerspace.db").as_posix()
         return f"sqlite:///{db_path}"
     if raw_url.startswith("postgres://"):
         return raw_url.replace("postgres://", "postgresql://", 1)
@@ -55,7 +63,8 @@ class Config:
     ADMIN_SESSION_MAX_AGE = 60 * 60 * 8            # 8 hours
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true" or IS_PRODUCTION
+    _raw_secure = os.getenv("SESSION_COOKIE_SECURE", "").strip().lower()
+    SESSION_COOKIE_SECURE = True if _raw_secure == "true" else (False if _raw_secure == "false" else None)
 
     # Request size & CSRF & CORS
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", str(64 * 1024)))
@@ -116,8 +125,8 @@ class TestingConfig(Config):
 
 
 class ProductionConfig(Config):
+    IS_PRODUCTION = True
     DEBUG = False
-    SESSION_COOKIE_SECURE = True
 
 
 CONFIG_MAP = {

@@ -79,9 +79,21 @@ def test_admin_auth_rbac_queues_search_mood_correction_and_analytics(app, client
 
 
 def test_security_sqli_oversized_payload_id_enum_and_policy_pages(app, client):
-    # Privacy Policy and Community Guidelines render 200
-    for route in ("/privacy", "/privacy.html", "/guidelines", "/guidelines.html", "/admin/login"):
+    # Health, Privacy Policy and Community Guidelines render 200
+    for route in ("/health", "/api/health", "/privacy", "/privacy.html", "/guidelines", "/guidelines.html", "/admin/login"):
         assert client.get(route).status_code == 200
+
+    # Reverse-proxy HTTPS origin matches host cleanly behind ProxyFix
+    proxy_post = client.post(
+        "/api/messages",
+        headers={
+            "Host": "strangerspace.example.com",
+            "Origin": "https://strangerspace.example.com",
+            "X-Forwarded-Proto": "https",
+        },
+        json={"message_text": "Proxy HTTPS origin check message."},
+    )
+    assert proxy_post.status_code == 201
 
     # Oversized payload rejected with 413
     huge = "x" * (app.config["MAX_CONTENT_LENGTH"] + 1024)
