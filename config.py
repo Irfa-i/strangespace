@@ -46,7 +46,9 @@ class Config:
     SESSION_SALT = os.getenv("SESSION_SALT") or "dev-only-strangerspace-salt-change-in-prod"
     ADMIN_MODERATION_TOKEN = os.getenv("ADMIN_MODERATION_TOKEN") or "dev-only-moderation-token"
 
-    SQLALCHEMY_DATABASE_URI = _normalize_database_url(os.getenv("DATABASE_URL"))
+    SQLALCHEMY_DATABASE_URI = _normalize_database_url(
+        os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or os.getenv("POSTGRES_PRISMA_URL")
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     if SQLALCHEMY_DATABASE_URI.startswith("sqlite"):
@@ -82,6 +84,7 @@ class Config:
     BACKGROUND_AI_ASYNC = os.getenv("BACKGROUND_AI_ASYNC", "true").lower() == "true"
 
     # Domain Rules & Retention
+    AUTO_SEED_ON_EMPTY = os.getenv("AUTO_SEED_ON_EMPTY", "true").lower() == "true"
     MAX_MESSAGE_LENGTH = 500
     DEFAULT_MAX_DELIVERIES = 1
     MESSAGE_EXPIRY_DAYS = int(os.getenv("MESSAGE_EXPIRY_DAYS", "30"))
@@ -119,6 +122,7 @@ class TestingConfig(Config):
     SESSION_COOKIE_SECURE = False
     CSRF_REQUIRED_ON_BROWSER = False
     BACKGROUND_AI_ASYNC = False
+    AUTO_SEED_ON_EMPTY = False
     SECRET_KEY = "test-secret-key"
     SESSION_SALT = "test-session-salt"
     ADMIN_MODERATION_TOKEN = "test-admin-token"

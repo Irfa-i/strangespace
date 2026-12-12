@@ -34,6 +34,7 @@ def main() -> None:
     env["FLASK_ENV"] = "development"
     env["DATABASE_URL"] = f"sqlite:///{db_file.as_posix()}"
     env["BACKGROUND_AI_ASYNC"] = "false"
+    env["AUTO_SEED_ON_EMPTY"] = "false"
 
     # Initialize schema & create test superadmin via Flask CLI
     subprocess.run([python_exe, "-m", "flask", "--app", "app", "init-db"], cwd=ROOT, env=env, check=True)

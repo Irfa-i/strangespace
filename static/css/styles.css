@@ -1889,3 +1889,48 @@ body.calm-motion *::after {
   font-size: 0.86rem;
   color: var(--text-secondary);
 }
+
+
+/* ==========================================================================
+   Visual Polish — Symmetrical 3x3 Mood Grid & Centered Discovery Panel
+   ========================================================================== */
+
+.mood-discovery-panel {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mood-discovery-panel .mood-chips,
+#mood-chips,
+#bottle-mood-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.mood-discovery-panel .mood-chip,
+#mood-chips .mood-chip,
+#bottle-mood-chips .mood-chip {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 680px) {
+  .mood-discovery-panel .mood-chips,
+  #mood-chips,
+  #bottle-mood-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .mood-discovery-panel .mood-chips,
+  #mood-chips,
+  #bottle-mood-chips {
+    grid-template-columns: 1fr;
+  }
+}

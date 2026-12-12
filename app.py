@@ -16,8 +16,8 @@ from config import CONFIG_MAP
 from models import BottleJourney, Message, MessageReply, ModerationLog, db, migrate, utcnow
 from routes import apply_session_cookie_and_headers, init_request_session, register_routes
 from services.admin_service import create_admin_user
-from services.message_service import generate_reply_retrieval_code, hash_reply_code, record_activity_event
-from services.validation_service import validate_submission
+from services.message_service import record_activity_event
+from services.seed_service import seed_starter_data
 
 
 def _configure_logging(app: Flask) -> None:
@@ -101,6 +101,8 @@ def create_app(config_name: str | None = None, config_overrides: dict | None = N
     if env_key != "testing" and "db" not in sys.argv:
         with app.app_context():
             db.create_all()
+            if app.config.get("AUTO_SEED_ON_EMPTY", False):
+                seed_starter_data(app, force=False)
 
     return app
 
@@ -155,57 +157,9 @@ def _register_cli(app: Flask) -> None:
 
     @app.cli.command("seed-demo")
     def seed_demo_cmd():
-        """Seed initial approved sample messages & bottles into the database for local testing."""
-        samples = [
-            ("If today felt heavier than expected, remember rest is also progress.", "Kindness", False),
-            ("Six months from now, tonight's worry will just be proof of how resilient you became.", "Motivation", False),
-            ("Text that friend you have been meaning to check on. Nobody minds being remembered.", "Friendship", False),
-            ("Never trust a recipe that says caramelize onions for five minutes.", "Humour", False),
-            ("Somewhere out there, someone remembers a kind thing you said years ago.", "Random Thoughts", False),
-            ("I stayed quiet when I should have said I was proud of you. So tonight: I am proud of you.", "Unspoken Feelings", False),
-            ("Drink a glass of water, drop your shoulders, and take one slow breath.", "Life Advice", False),
-            ("May your heart find something small to smile about before tonight ends.", "Happiness", True),
-            ("Even on the loneliest nights, someone else is looking up at the same quiet sky.", "Loneliness", True),
-        ]
-        now = utcnow()
-        created = 0
-        for idx, (text, mood, is_bottle) in enumerate(samples):
-            validated = validate_submission(text, mood)
-            exists = db.session.query(Message.id).filter(Message.content_hash == validated.content_hash).first()
-            if exists:
-                continue
-            code_hash = hash_reply_code(generate_reply_retrieval_code(), app.config["SESSION_SALT"])
-            msg = Message(
-                message_text=validated.message_text,
-                mood=validated.mood,
-                status="approved",
-                created_at=now,
-                approved_at=now,
-                expires_at=now + timedelta(days=app.config["MESSAGE_EXPIRY_DAYS"]),
-                delivery_count=0,
-                max_deliveries=1,
-                content_hash=validated.content_hash,
-                sender_session_hash=f"seed-session-{idx}",
-                reply_code_hash=code_hash,
-                is_bottle=is_bottle,
-            )
-            db.session.add(msg)
-            db.session.flush()
-            if is_bottle:
-                db.session.add(BottleJourney(message_id=msg.id, released_at=now, status="floating"))
-            db.session.add(
-                ModerationLog(
-                    message_id=msg.id,
-                    moderation_status="approved",
-                    reason="Local development seed message.",
-                    reviewed_at=now,
-                    moderation_method="seed",
-                )
-            )
-            record_activity_event("message_approved", {"mood": msg.mood, "is_bottle": is_bottle})
-            created += 1
-        db.session.commit()
-        click.echo(f"Seeded {created} approved sample message(s).")
+        """Seed curated approved messages, ocean bottles, and kindness chains."""
+        created = seed_starter_data(app, force=True)
+        click.echo(f"Seeded {created} curated starter message(s).")
 
     @app.cli.command("cleanup-retention")
     def cleanup_retention_cmd():
