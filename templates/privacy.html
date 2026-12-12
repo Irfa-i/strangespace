@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>Privacy Policy — StrangerSpace</title>
+  <meta name="description" content="StrangerSpace Privacy Policy: minimal technical data, hashed sessions, moderation, AI disclosure, and retention policy." />
+  <meta property="og:title" content="Privacy Policy — StrangerSpace" />
+  <meta property="og:description" content="How StrangerSpace protects visitor privacy, stores messages, and enforces data retention." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>window.tailwind = { config: { corePlugins: { preflight: false } } };</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--one"></div>
+    <div class="nebula-orb nebula-orb--two"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <a href="/index.html" class="brand-link"><span class="brand-name">StrangerSpace</span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="/index.html">Home</a></li>
+            <li><a class="nav-link" href="/receive.html">Receive</a></li>
+            <li><a class="nav-link" href="/send.html">Send</a></li>
+            <li><a class="nav-link" href="/bottle.html">Bottle</a></li>
+            <li><a class="nav-link" href="/universe.html">Universe</a></li>
+            <li><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <ul class="mobile-nav-list">
+          <li><a class="nav-link" href="/index.html">Home</a></li>
+          <li><a class="nav-link" href="/receive.html">Receive</a></li>
+          <li><a class="nav-link" href="/send.html">Send</a></li>
+          <li><a class="nav-link" href="/bottle.html">Bottle</a></li>
+          <li><a class="nav-link" href="/universe.html">Universe</a></li>
+          <li><a class="nav-link" href="/about.html">About</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div class="container-narrow">
+        <div class="page-intro">
+          <span class="eyebrow">🔐 Privacy &amp; Retention</span>
+          <h1 class="page-title">Privacy Policy</h1>
+          <p class="lead-text">Honest transparency about what StrangerSpace collects, why it is needed, and the limits of online anonymity.</p>
+        </div>
+
+        <article class="glass-card info-panel" style="display:grid;gap:1.25rem;">
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">1. Information We Collect</h2>
+            <p style="margin:0;color:var(--text-secondary);">StrangerSpace does not offer public accounts, user profiles, emails, or passwords. We collect only: (a) the text and optional mood of messages or replies you choose to submit, (b) an HTTP-only signed anonymous session cookie (`ss_anon_session`) hashed via HMAC-SHA256 for delivery isolation and rate limiting, and (c) optional mood preferences stored per session.</p>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">2. Why Technical Session Information Is Needed</h2>
+            <p style="margin:0;color:var(--text-secondary);">Hashed session identifiers prevent you from receiving your own message, prevent duplicate one-time deliveries or duplicate reactions, enforce daily surprise limits, and support temporary cooldowns against spam or abuse. Raw IP addresses are never stored in the database or exposed in public responses.</p>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">3. Storage, Moderation &amp; Third-Party AI Providers</h2>
+            <p style="margin:0;color:var(--text-secondary);">All newly submitted messages and replies start in a non-public <code>pending</code> state. Submissions undergo automated safety screening (local classifier by default; if an administrator configures an external provider such as OpenAI via <code>AI_MODERATION_PROVIDER</code>, only the sanitized message text—never session tokens or network identifiers—is sent for safety classification) followed by human moderator review before delivery.</p>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">4. Data Retention &amp; Deletion</h2>
+            <p style="margin:0;color:var(--text-secondary);">Messages expire automatically after <code>MESSAGE_EXPIRY_DAYS</code> (default 30 days) and replies after <code>REPLY_EXPIRY_DAYS</code> (default 14 days). Expired, delivered, and rejected records past <code>RETENTION_DAYS</code> (default 90 days) are purged via retention cleanup. Senders holding a private reply retrieval code can delete approved replies directly via <code>DELETE /api/replies/&lt;id&gt;</code>; administrators can delete flagged messages on request or review.</p>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">5. Reporting &amp; Security Logs</h2>
+            <p style="margin:0;color:var(--text-secondary);">Any reader can report an inappropriate message anonymously. Security and moderation audit logs record administrative actions and anonymized abuse-signal counts without storing plaintext message contents in server logs.</p>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">6. Honest Limits of Anonymity</h2>
+            <p style="margin:0;color:var(--text-secondary);">No web platform can promise absolute anonymity against external network observers, browser extensions, or personal details you voluntarily type into a message. Never include names, phone numbers, emails, social handles, or sensitive secrets.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-space">
+        <div class="footer-inner">
+          <strong class="brand-name" style="font-size:1.3rem;">StrangerSpace</strong>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/guidelines.html">Community Guidelines</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

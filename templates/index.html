@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>StrangerSpace — A stranger's words. A moment meant for you.</title>
+  <meta name="description" content="StrangerSpace is an anonymous global message-sharing experience. Discover random messages written by strangers or release your own into the universe." />
+  <meta property="og:title" content="StrangerSpace — A stranger's words. A moment meant for you." />
+  <meta property="og:description" content="Anonymous moderated messages, digital ocean bottles, kindness chains, and starry constellations." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--one"></div>
+    <div class="nebula-orb nebula-orb--two"></div>
+    <div class="nebula-orb nebula-orb--three"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <a href="/index.html" class="brand-link" aria-label="StrangerSpace Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#bae6fd" stroke-width="1.8" />
+                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#ddd6fe" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="11.5" r="1.4" fill="#fde68a" />
+              </svg>
+            </span>
+            <span class="brand-name">StrangerSpace</span>
+          </a>
+          <span class="prototype-pill prototype-pill--header">Stage 3</span>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link is-active" href="/index.html" aria-current="page">Home</a></li>
+            <li><a class="nav-link" href="/receive.html">Receive</a></li>
+            <li><a class="nav-link" href="/send.html">Send</a></li>
+            <li><a class="nav-link" href="/bottle.html">Bottle</a></li>
+            <li><a class="nav-link" href="/universe.html">Universe</a></li>
+            <li><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <ul class="mobile-nav-list">
+          <li><a class="nav-link is-active" href="/index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="/receive.html">Receive a Message</a></li>
+          <li><a class="nav-link" href="/send.html">Send a Message</a></li>
+          <li><a class="nav-link" href="/bottle.html">Message in a Bottle</a></li>
+          <li><a class="nav-link" href="/universe.html">Stranger Universe</a></li>
+          <li><a class="nav-link" href="/about.html">About &amp; How It Works</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <section class="hero-section">
+        <div class="container-space hero-grid">
+          <div>
+            <span class="eyebrow">✨ Anonymous Message Universe · Stage 3</span>
+            <h1 class="hero-title">Somewhere, someone has a message for you.</h1>
+            <p class="lead-text">
+              StrangerSpace is a quiet corner of the internet for anonymous human connection — no profiles, no followers, and no noise. Open a drifting letter, explore constellations, or cast a bottle to sea.
+            </p>
+            <p class="hero-tagline">“A stranger's words. A moment meant for you.”</p>
+
+            <div class="hero-actions">
+              <a href="/receive.html" class="btn-space btn-primary-glow">
+                <span>✉️ Receive a Random Message</span>
+              </a>
+              <a href="/send.html" class="btn-space btn-secondary-glass">
+                <span>🌠 Send a Message</span>
+              </a>
+              <a href="/universe.html" class="btn-space btn-ghost-subtle">
+                <span>🌌 Explore Stranger Universe</span>
+              </a>
+            </div>
+
+            <div class="counter-banner" aria-label="Global message statistics">
+              <span id="global-message-count" class="counter-number">0</span>
+              <div class="counter-meta">
+                <span class="counter-label">Total Messages Submitted</span>
+                <span id="stats-breakdown" class="counter-sub">Loading live database counts...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-envelope-wrap">
+            <div class="hero-aura" aria-hidden="true"></div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <span class="envelope-spark envelope-spark--1" aria-hidden="true"></span>
+            <span class="envelope-spark envelope-spark--2" aria-hidden="true"></span>
+            <span class="envelope-spark envelope-spark--3" aria-hidden="true"></span>
+
+            <a
+              href="/receive.html"
+              class="floating-envelope-card"
+              aria-label="Open a drifting glowing envelope on the Receive a Message page"
+            >
+              <div class="floating-envelope-flap">
+                <svg viewBox="0 0 260 180" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="heroEnvLine" x1="0" y1="0" x2="260" y2="180" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.85" />
+                      <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.7" />
+                      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.85" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12 16L130 102L248 16" stroke="url(#heroEnvLine)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M16 164L98 92" stroke="#a5b4fc" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M244 164L162 92" stroke="#a5b4fc" stroke-opacity="0.3" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="130" cy="99" r="18" fill="#1e1b4b" stroke="#fde68a" stroke-opacity="0.85" stroke-width="2" />
+                  <path d="M130 89L132.7 95.3L139.5 96.2L134.5 100.8L135.8 107.5L130 104.2L124.2 107.5L125.5 100.8L120.5 96.2L127.3 95.3L130 89Z" fill="#fde68a" />
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="how-heading">
+        <div class="container-space">
+          <div class="section-header">
+            <span class="eyebrow">Message Journey Engine</span>
+            <h2 id="how-heading" class="section-title">Discover, reply, chain, and drift across the cosmos</h2>
+            <p class="lead-text">
+              Every message is moderated before delivery, delivered once per recipient, and never tied to public accounts.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="glass-card glass-card--interactive step-card">
+              <div class="step-badge" aria-hidden="true">✉️</div>
+              <h3>1. Random, Mood &amp; Daily</h3>
+              <p>
+                Open random envelopes, filter by 9 moods, or claim one Daily Surprise—then reply privately or continue a Kindness Chain.
+              </p>
+              <div style="margin-top:auto;padding-top:0.5rem;">
+                <a href="/receive.html" class="btn-space btn-ghost-subtle">Go to Receive →</a>
+              </div>
+            </article>
+
+            <article class="glass-card glass-card--interactive step-card">
+              <div class="step-badge" aria-hidden="true">🍾</div>
+              <h3>2. Message in a Bottle 2.0</h3>
+              <p>
+                Release a glowing bottle into our midnight ocean or uncork one floating in from another stranger's journey.
+              </p>
+              <div style="margin-top:auto;padding-top:0.5rem;">
+                <a href="/bottle.html" class="btn-space btn-ghost-subtle">Visit the Ocean →</a>
+              </div>
+            </article>
+
+            <article class="glass-card glass-card--interactive step-card">
+              <div class="step-badge" aria-hidden="true">🌌</div>
+              <h3>3. Stranger Universe</h3>
+              <p>
+                Browse anonymized constellations of active notes and click any glowing star to initiate a secure discovery flow.
+              </p>
+              <div style="margin-top:auto;padding-top:0.5rem;">
+                <a href="/universe.html" class="btn-space btn-ghost-subtle">Enter the Universe →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-space">
+        <div class="footer-inner">
+          <div>
+            <strong class="brand-name" style="font-size:1.3rem;">StrangerSpace</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-secondary);">
+              “A stranger's words. A moment meant for you.”
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="/index.html">Home</a>
+            <a href="/receive.html">Receive</a>
+            <a href="/send.html">Send</a>
+            <a href="/bottle.html">Bottle</a>
+            <a href="/universe.html">Universe</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/guidelines.html">Guidelines</a>
+          </nav>
+        </div>
+
+        <div class="footer-note">
+          <span>StrangerSpace Stage 3 — Anonymous sessions, moderation queue, journeys &amp; one-recipient delivery.</span>
+          <button id="calm-motion-toggle" class="btn-space btn-ghost-subtle" type="button" aria-pressed="false">
+            🌙 Calm Motion
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

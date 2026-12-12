@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>Message in a Bottle 2.0 — StrangerSpace</title>
+  <meta name="description" content="Release or uncork a glowing message bottle in StrangerSpace's animated digital ocean." />
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--one"></div>
+    <div class="nebula-orb nebula-orb--two"></div>
+    <div class="nebula-orb nebula-orb--three"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <a href="/index.html" class="brand-link" aria-label="StrangerSpace Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#bae6fd" stroke-width="1.8" />
+                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#ddd6fe" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="11.5" r="1.4" fill="#fde68a" />
+              </svg>
+            </span>
+            <span class="brand-name">StrangerSpace</span>
+          </a>
+          <span class="prototype-pill prototype-pill--header">Stage 3</span>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="/index.html">Home</a></li>
+            <li><a class="nav-link" href="/receive.html">Receive</a></li>
+            <li><a class="nav-link" href="/send.html">Send</a></li>
+            <li><a class="nav-link is-active" href="/bottle.html" aria-current="page">Bottle</a></li>
+            <li><a class="nav-link" href="/universe.html">Universe</a></li>
+            <li><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <ul class="mobile-nav-list">
+          <li><a class="nav-link" href="/index.html">Home</a></li>
+          <li><a class="nav-link" href="/receive.html">Receive a Message</a></li>
+          <li><a class="nav-link" href="/send.html">Send a Message</a></li>
+          <li><a class="nav-link is-active" href="/bottle.html" aria-current="page">Message in a Bottle</a></li>
+          <li><a class="nav-link" href="/universe.html">Stranger Universe</a></li>
+          <li><a class="nav-link" href="/about.html">About &amp; How It Works</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div class="container-narrow">
+        <div class="page-intro">
+          <span class="eyebrow">🌊 Digital Ocean 2.0</span>
+          <h1 class="page-title">Message in a Bottle</h1>
+          <p class="lead-text">
+            Uncork a floating bottle from the midnight sea or release your own bottle into the moderation tide.
+          </p>
+        </div>
+
+        <p id="bottle-stats-strip" class="bottle-stats-strip">Loading ocean bottle statistics...</p>
+
+        <div class="mode-tabs" role="tablist" aria-label="Bottle actions">
+          <button type="button" class="mode-tab is-active" data-bottle-mode="discover" role="tab" aria-selected="true">🍾 Discover a Bottle</button>
+          <button type="button" class="mode-tab" data-bottle-mode="release" role="tab" aria-selected="false">🌊 Release a Bottle</button>
+        </div>
+
+        <div id="bottle-discover-view">
+          <section class="ocean-stage" aria-label="Animated digital ocean with floating message bottle">
+            <div class="moon-glow" aria-hidden="true"></div>
+            <div class="moon-reflection" aria-hidden="true"></div>
+
+            <div class="ocean-sky-content">
+              <span id="ocean-status-badge" class="mood-pill mood-pill--neutral">Click the glowing bottle to uncork</span>
+              <span class="prototype-pill">Ocean Pool</span>
+            </div>
+
+            <div class="ocean-water">
+              <svg class="wave-layer wave-layer--back" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 70 C 180 20, 360 120, 600 70 C 840 20, 1020 120, 1200 70 L1200 180 L0 180 Z" fill="#172554" />
+              </svg>
+
+              <button
+                id="bottle-btn"
+                class="bottle-button"
+                type="button"
+                aria-label="Glowing message bottle floating on the ocean. Activate to open."
+              >
+                <svg class="bottle-svg" viewBox="0 0 160 185" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="bottleAura" cx="50%" cy="58%" r="50%">
+                      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45" />
+                      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#040714" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="glassBody" x1="48" y1="54" x2="112" y2="162" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.52" />
+                      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.24" />
+                      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.34" />
+                    </linearGradient>
+                    <linearGradient id="scrollPaper" x1="65" y1="88" x2="95" y2="146" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fef3c7" />
+                      <stop offset="100%" stop-color="#fde68a" />
+                    </linearGradient>
+                  </defs>
+
+                  <circle cx="80" cy="108" r="68" fill="url(#bottleAura)" />
+
+                  <g class="bottle-cork">
+                    <rect x="69" y="18" width="22" height="19" rx="4" fill="#d97706" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.4" />
+                    <path d="M72 24H88" stroke="#fef3c7" stroke-opacity="0.45" stroke-width="1.2" />
+                  </g>
+
+                  <path
+                    d="M66 36H94V56C94 64 114 74 114 96V146C114 157 105 164 94 164H66C55 164 46 157 46 146V96C46 74 66 64 66 56V36Z"
+                    fill="url(#glassBody)"
+                    stroke="#bae6fd"
+                    stroke-width="2.2"
+                  />
+
+                  <rect x="64" y="32" width="32" height="7" rx="3.5" fill="#bae6fd" fill-opacity="0.45" stroke="#e0f2fe" stroke-width="1.3" />
+
+                  <g transform="rotate(-7 80 118)">
+                    <rect x="67" y="88" width="26" height="58" rx="6" fill="url(#scrollPaper)" />
+                    <path d="M67 115H93" stroke="#b45309" stroke-width="2.2" />
+                    <circle cx="80" cy="115" r="3.2" fill="#f59e0b" />
+                  </g>
+
+                  <path d="M56 96V144" stroke="#f8fafc" stroke-opacity="0.52" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="100" cy="96" r="2.2" fill="#fde68a" />
+                </svg>
+              </button>
+
+              <svg class="wave-layer wave-layer--mid" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 55 C 200 105, 420 10, 650 58 C 880 106, 1040 20, 1200 55 L1200 150 L0 150 Z" fill="#1e3a8a" fill-opacity="0.72" />
+              </svg>
+
+              <svg class="wave-layer wave-layer--front" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 44 C 210 5, 410 88, 630 42 C 850 -4, 1020 80, 1200 40 L1200 110 L0 110 Z" fill="#0b1739" />
+              </svg>
+            </div>
+
+            <div class="bottle-prompt-bar">
+              <span style="font-size:0.9rem;color:var(--text-secondary);">
+                Tap the bottle or use the button to read a drifting note.
+              </span>
+              <button id="open-bottle-btn" class="btn-space btn-primary-glow" type="button">
+                🍾 Uncork Bottle
+              </button>
+            </div>
+          </section>
+
+          <article id="bottle-scroll-card" class="glass-card bottle-scroll-card" aria-live="polite" aria-label="Message found inside the bottle">
+            <div class="message-meta-row">
+              <span id="bottle-mood" class="mood-pill">✨ Kindness</span>
+              <span id="bottle-source" class="source-tag">Ocean Bottle · Delivered</span>
+            </div>
+
+            <blockquote id="bottle-text" class="message-quote"></blockquote>
+            <p id="bottle-origin" class="message-origin"></p>
+
+            <div class="reactions-bar" id="bottle-reactions" aria-label="Message reactions"></div>
+
+            <div class="receive-actions">
+              <button id="next-bottle-btn" class="btn-space btn-primary-glow" type="button">
+                🌊 Find Another Bottle
+              </button>
+              <a href="/send.html" class="btn-space btn-secondary-glass">
+                🌠 Send a Message
+              </a>
+            </div>
+
+            <div id="bottle-report-container" class="report-wrap"></div>
+          </article>
+
+          <article id="bottle-quiet-card" class="glass-card quiet-universe-card" style="margin:1.75rem auto 0;" aria-live="polite">
+            <div class="confirmation-orb" aria-hidden="true">🌊</div>
+            <h2 class="font-display" style="font-size:1.85rem;margin:0 0 0.6rem;">Calm waters tonight</h2>
+            <p id="bottle-quiet-text" class="lead-text" style="margin-bottom:1.35rem;">
+              The digital ocean is calm right now. Release a bottle or return soon.
+            </p>
+          </article>
+        </div>
+
+        <section id="bottle-release-view" class="glass-card composer-card" hidden>
+          <form id="bottle-release-form" novalidate>
+            <label for="bottle-input" class="field-label">Write a message to seal inside a bottle (max 500 characters)</label>
+            <textarea
+              id="bottle-input"
+              class="message-textarea"
+              maxlength="500"
+              placeholder="Write something kind to drift across the digital ocean..."
+            ></textarea>
+            <div class="composer-meta">
+              <span id="bottle-form-error" class="form-error" role="alert"></span>
+              <span id="bottle-char-counter" class="char-counter">0 / 500</span>
+            </div>
+
+            <div class="mood-group">
+              <span class="field-label">Optional mood</span>
+              <div id="bottle-mood-chips" class="mood-chips">
+                <button type="button" class="mood-chip" data-mood="Happiness" aria-pressed="false">☀️ Happiness</button>
+                <button type="button" class="mood-chip" data-mood="Kindness" aria-pressed="false">🕊️ Kindness</button>
+                <button type="button" class="mood-chip" data-mood="Motivation" aria-pressed="false">🌟 Motivation</button>
+                <button type="button" class="mood-chip" data-mood="Friendship" aria-pressed="false">🤝 Friendship</button>
+                <button type="button" class="mood-chip" data-mood="Humour" aria-pressed="false">😄 Humour</button>
+                <button type="button" class="mood-chip" data-mood="Loneliness" aria-pressed="false">🌙 Loneliness</button>
+                <button type="button" class="mood-chip" data-mood="Random Thoughts" aria-pressed="false">💭 Random Thoughts</button>
+                <button type="button" class="mood-chip" data-mood="Life Advice" aria-pressed="false">🧭 Life Advice</button>
+                <button type="button" class="mood-chip" data-mood="Unspoken Feelings" aria-pressed="false">🫀 Unspoken Feelings</button>
+              </div>
+            </div>
+
+            <div class="send-submit-row">
+              <span style="font-size:0.84rem;color:var(--text-muted);">Enters moderation before floating in the bottle pool.</span>
+              <button id="bottle-submit-btn" type="submit" class="btn-space btn-primary-glow">🌊 Cast Bottle Into Ocean</button>
+            </div>
+          </form>
+
+          <div id="bottle-release-confirmation" style="text-align:center;" hidden>
+            <div class="confirmation-orb" aria-hidden="true">🍾</div>
+            <h2 class="font-display" style="font-size:2rem;margin:0 0 0.6rem;">Your bottle has been submitted for review.</h2>
+            <p class="lead-text">Once approved, it will float into the bottle discovery pool for one stranger.</p>
+            <div class="retrieval-code-box">
+              <span style="font-size:0.82rem;color:var(--text-secondary);">Private Reply Retrieval Code:</span>
+              <code id="bottle-retrieval-code" class="retrieval-code-value"></code>
+            </div>
+            <button id="release-another-bottle-btn" type="button" class="btn-space btn-secondary-glass">✍️ Release Another Bottle</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-space">
+        <div class="footer-inner">
+          <div>
+            <strong class="brand-name" style="font-size:1.3rem;">StrangerSpace</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-secondary);">
+              “A stranger's words. A moment meant for you.”
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="/index.html">Home</a>
+            <a href="/receive.html">Receive</a>
+            <a href="/send.html">Send</a>
+            <a href="/bottle.html">Bottle</a>
+            <a href="/universe.html">Universe</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/guidelines.html">Guidelines</a>
+          </nav>
+        </div>
+
+        <div class="footer-note">
+          <span>StrangerSpace Stage 3 — Anonymous sessions, moderation queue, journeys &amp; one-recipient delivery.</span>
+          <button id="calm-motion-toggle" class="btn-space btn-ghost-subtle" type="button" aria-pressed="false">
+            🌙 Calm Motion
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/bottle.js"></script>
+</body>
+</html>

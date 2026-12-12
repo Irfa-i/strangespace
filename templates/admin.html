@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Moderation &amp; Analytics — StrangerSpace</title>
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body data-admin-role="{{ admin_user.role }}">
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <a href="/index.html" class="brand-link">
+            <span class="brand-name">StrangerSpace</span>
+          </a>
+          <span class="prototype-pill">Admin · {{ admin_user.role }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:0.86rem;color:var(--text-secondary);">Signed in as <strong>{{ admin_user.username }}</strong></span>
+          <button id="admin-logout-btn" type="button" class="btn-space btn-ghost-subtle">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container-space">
+        <div class="page-intro" style="margin-bottom:1.5rem;">
+          <span class="eyebrow">🛡️ Private Moderation &amp; Analytics</span>
+          <h1 class="page-title" style="font-size:2.4rem;">Moderation &amp; Platform Health</h1>
+          <p class="lead-text" style="font-size:0.96rem;">
+            Visitor IPs, private session tokens, and reply retrieval codes are never exposed here.
+          </p>
+        </div>
+
+        <section class="universe-stats-bar" id="admin-analytics-cards" aria-label="Platform analytics">
+          <div class="glass-card universe-stat-card"><div id="a-submitted" class="universe-stat-num">0</div><div class="universe-stat-label">Submitted</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-approved" class="universe-stat-num">0</div><div class="universe-stat-label">Approved</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-rejected" class="universe-stat-num">0</div><div class="universe-stat-label">Rejected</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-delivered" class="universe-stat-num">0</div><div class="universe-stat-label">Delivered</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-active" class="universe-stat-num">0</div><div class="universe-stat-label">Active Pool</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-reported" class="universe-stat-num">0</div><div class="universe-stat-label">Reported</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-bottles" class="universe-stat-num">0</div><div class="universe-stat-label">Bottle Discoveries</div></div>
+          <div class="glass-card universe-stat-card"><div id="a-chains" class="universe-stat-num">0</div><div class="universe-stat-label">Chain Links</div></div>
+        </section>
+
+        <section class="glass-card" style="padding:1.25rem 1.5rem;margin-bottom:1.5rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
+            <div class="mode-tabs" style="margin:0;">
+              <button type="button" class="mode-tab is-active" data-queue="pending">Pending Queue</button>
+              <button type="button" class="mode-tab" data-queue="ai_flagged">AI-Flagged</button>
+              <button type="button" class="mode-tab" data-queue="reported">Reported</button>
+              <button type="button" class="mode-tab" data-queue="approved">Approved</button>
+              <button type="button" class="mode-tab" data-queue="rejected">Rejected</button>
+              <button type="button" class="mode-tab" data-queue="replies">Pending Replies</button>
+            </div>
+            <form id="admin-search-form" style="display:flex;gap:0.5rem;">
+              <input id="admin-search-input" type="search" class="report-input" style="margin:0;width:220px;" placeholder="Search text, mood, ID..." />
+              <button type="submit" class="btn-space btn-secondary-glass" style="padding:0.5rem 1rem;">Search</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="admin-queue-list" style="display:grid;gap:1rem;"></section>
+
+        <section class="section-block two-col-grid">
+          <article class="glass-card info-panel">
+            <h2 style="font-size:1.5rem;margin:0 0 0.75rem;">Mood, Reactions &amp; Abuse Summary</h2>
+            <div id="admin-breakdown-box" style="font-size:0.88rem;color:var(--text-secondary);display:grid;gap:0.5rem;"></div>
+          </article>
+          <article class="glass-card info-panel">
+            <h2 style="font-size:1.5rem;margin:0 0 0.75rem;">Recent Moderation &amp; Audit Logs</h2>
+            <div id="admin-logs-box" style="font-size:0.82rem;color:var(--text-secondary);display:grid;gap:0.45rem;max-height:280px;overflow:auto;"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

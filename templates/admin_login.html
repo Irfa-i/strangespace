@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Moderator Sign In — StrangerSpace</title>
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="site-shell">
+    <main class="main-content" style="display:grid;place-items:center;min-height:100vh;">
+      <section class="glass-card" style="width:min(440px, 92vw);padding:2.2rem;">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <span class="eyebrow">🛡️ Restricted Access</span>
+          <h1 class="font-display" style="font-size:2.1rem;margin:0.75rem 0 0.35rem;">Moderation Console</h1>
+          <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">Sign in with your StrangerSpace moderator credentials.</p>
+        </div>
+
+        <form id="admin-login-form" novalidate style="display:grid;gap:1rem;">
+          <div>
+            <label for="admin-username" class="field-label">Username</label>
+            <input id="admin-username" type="text" class="report-input" autocomplete="username" required />
+          </div>
+          <div>
+            <label for="admin-password" class="field-label">Password</label>
+            <input id="admin-password" type="password" class="report-input" autocomplete="current-password" required />
+          </div>
+          <p id="admin-login-error" class="form-error" role="alert" style="margin:0;"></p>
+          <button id="admin-login-btn" type="submit" class="btn-space btn-primary-glow" style="width:100%;">
+            🔐 Sign In
+          </button>
+        </form>
+
+        <div style="text-align:center;margin-top:1.25rem;">
+          <a href="/index.html" class="btn-space btn-ghost-subtle">← Return to StrangerSpace</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { apiFetch } = window.StrangerSpace;
+      const form = document.getElementById("admin-login-form");
+      const errEl = document.getElementById("admin-login-error");
+      const btn = document.getElementById("admin-login-btn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errEl.textContent = "";
+        btn.disabled = true;
+        try {
+          const res = await apiFetch("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({
+              username: document.getElementById("admin-username").value.trim(),
+              password: document.getElementById("admin-password").value
+            })
+          });
+          if (res.ok && res.data && res.data.success) {
+            window.location.href = "/admin";
+            return;
+          }
+          errEl.textContent = (res.data && res.data.message) || "Authentication failed.";
+        } catch (_err) {
+          errEl.textContent = "Network error during sign in.";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

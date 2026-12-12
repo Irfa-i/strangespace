@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send a Message — StrangerSpace</title>
+  <meta name="description" content="Write an anonymous note and release it into the StrangerSpace universe prototype." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--one"></div>
+    <div class="nebula-orb nebula-orb--two"></div>
+    <div class="nebula-orb nebula-orb--three"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <a href="index.html" class="brand-link" aria-label="StrangerSpace Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#bae6fd" stroke-width="1.8" />
+                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#ddd6fe" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="11.5" r="1.4" fill="#fde68a" />
+              </svg>
+            </span>
+            <span class="brand-name">StrangerSpace</span>
+          </a>
+          <span class="prototype-pill prototype-pill--header">Prototype</span>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="receive.html">Receive</a></li>
+            <li><a class="nav-link is-active" href="send.html" aria-current="page">Send</a></li>
+            <li><a class="nav-link" href="bottle.html">Bottle</a></li>
+            <li><a class="nav-link" href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button
+          id="nav-toggle"
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <ul class="mobile-nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="receive.html">Receive a Message</a></li>
+          <li><a class="nav-link is-active" href="send.html" aria-current="page">Send a Message</a></li>
+          <li><a class="nav-link" href="bottle.html">Message in a Bottle</a></li>
+          <li><a class="nav-link" href="about.html">About &amp; How It Works</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div class="container-narrow">
+        <div class="page-intro">
+          <span class="eyebrow">🌠 Anonymous Composer · Local Prototype</span>
+          <h1 class="page-title">Leave a light for someone else</h1>
+          <p class="lead-text">
+            Write a kind, thoughtful, or honest note. In this Stage 1 prototype, your message is saved only in your browser's local storage for demonstration.
+          </p>
+        </div>
+
+        <section id="composer-card" class="glass-card composer-card">
+          <div class="safety-notice" role="note">
+            <span aria-hidden="true" style="font-size:1.2rem;">🛡️</span>
+            <div>
+              <strong>Stay safe &amp; anonymous:</strong> Please do not include personal contact details (names, phone numbers, email addresses, social handles, home addresses) or sensitive private information.
+            </div>
+          </div>
+
+          <form id="send-form" novalidate>
+            <label for="message-input" class="field-label">
+              Your anonymous message <span style="color:var(--text-muted);font-weight:400;">(max 500 characters)</span>
+            </label>
+            <textarea
+              id="message-input"
+              class="message-textarea"
+              maxlength="500"
+              placeholder="Write something a stranger might need to read tonight..."
+              aria-describedby="char-counter form-error pii-warning"
+              required
+            ></textarea>
+
+            <div class="composer-meta">
+              <span id="form-error" class="form-error" role="alert" aria-live="polite"></span>
+              <span id="char-counter" class="char-counter" aria-live="polite">0 / 500</span>
+            </div>
+
+            <div id="pii-warning" class="pii-warning" role="status" aria-live="polite">
+              ⚠️ It looks like your note might contain an email, phone number, link, or handle. Please remove personal contact info before sharing.
+            </div>
+
+            <div class="mood-group">
+              <span class="field-label" id="mood-label">Optional mood <span style="color:var(--text-muted);font-weight:400;">(click to select or deselect)</span></span>
+              <div id="mood-chips" class="mood-chips" role="group" aria-labelledby="mood-label">
+                <button type="button" class="mood-chip" data-mood="Kindness" aria-pressed="false">🕊️ Kindness</button>
+                <button type="button" class="mood-chip" data-mood="Motivation" aria-pressed="false">🌟 Motivation</button>
+                <button type="button" class="mood-chip" data-mood="Friendship" aria-pressed="false">🤝 Friendship</button>
+                <button type="button" class="mood-chip" data-mood="Funny" aria-pressed="false">🌙 Funny</button>
+                <button type="button" class="mood-chip" data-mood="Random Thoughts" aria-pressed="false">💭 Random Thoughts</button>
+                <button type="button" class="mood-chip" data-mood="Unspoken Feelings" aria-pressed="false">🫀 Unspoken Feelings</button>
+                <button type="button" class="mood-chip" data-mood="Life Advice" aria-pressed="false">🧭 Life Advice</button>
+              </div>
+            </div>
+
+            <div class="send-submit-row">
+              <span style="font-size:0.84rem;color:var(--text-muted);">
+                Prototype mode: stored locally in this browser, not transmitted externally.
+              </span>
+              <button id="release-btn" class="btn-space btn-primary-glow" type="submit">
+                ✨ Release Into the Universe
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="release-flight" class="glass-card release-flight" aria-live="polite">
+          <div class="lantern-envelope" aria-hidden="true">✉️</div>
+          <h2 class="font-display" style="font-size:2rem;margin:1.5rem 0 0.4rem;">Folding your words into starlight...</h2>
+          <p class="lead-text" style="font-size:1rem;">Sending your note upward into the local prototype sky.</p>
+        </section>
+
+        <section id="send-confirmation" class="glass-card send-confirmation" aria-live="polite">
+          <div class="confirmation-orb" aria-hidden="true">🌌</div>
+          <h2 class="font-display" style="font-size:2.35rem;margin:0 0 0.75rem;color:#f8fafc;">
+            Your message has entered the universe.
+          </h2>
+          <p class="lead-text" style="max-width:540px;margin:0 auto 1.5rem;">
+            <strong>Stage 1 Prototype Note:</strong> Your message was saved locally in your browser's <code style="color:var(--accent-sky);">localStorage</code> so you can rediscover it on the Receive or Bottle pages. It has <strong>not</strong> been delivered to a real stranger yet.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+            <button id="write-another-btn" class="btn-space btn-primary-glow" type="button">
+              ✍️ Write Another Message
+            </button>
+            <a href="receive.html" class="btn-space btn-secondary-glass">
+              ✉️ Receive a Message
+            </a>
+            <a href="bottle.html" class="btn-space btn-ghost-subtle">
+              🍾 Visit the Digital Ocean
+            </a>
+          </div>
+        </section>
+
+        <section id="local-notes-section" class="section-block" hidden>
+          <div class="glass-card" style="padding:1.6rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+              <div>
+                <h2 class="font-display" style="margin:0;font-size:1.65rem;">Your Local Prototype Notes</h2>
+                <p style="margin:0.2rem 0 0;font-size:0.85rem;color:var(--text-muted);">
+                  Saved only in this browser and mixed into your Receive &amp; Bottle sample pool.
+                </p>
+              </div>
+              <button id="clear-local-notes-btn" class="btn-space btn-ghost-subtle" type="button">
+                🗑️ Clear Local Notes
+              </button>
+            </div>
+            <div id="local-notes-list" style="display:grid;gap:0.75rem;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-space">
+        <div class="footer-inner">
+          <div>
+            <strong class="brand-name" style="font-size:1.3rem;">StrangerSpace</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-secondary);">
+              “A stranger's words. A moment meant for you.”
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="index.html">Home</a>
+            <a href="receive.html">Receive</a>
+            <a href="send.html">Send</a>
+            <a href="bottle.html">Message in a Bottle</a>
+            <a href="about.html">About &amp; Safety</a>
+          </nav>
+        </div>
+
+        <div class="footer-note">
+          <span>Stage 1 Frontend Prototype — Local sample data &amp; browser localStorage only. Messages are not sent to real strangers.</span>
+          <button id="calm-motion-toggle" class="btn-space btn-ghost-subtle" type="button" aria-pressed="false">
+            🌙 Calm Motion
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/messages-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/send.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>Community Guidelines — StrangerSpace</title>
+  <meta name="description" content="StrangerSpace Community Guidelines for safe, respectful, and anonymous message sharing." />
+  <meta property="og:title" content="Community Guidelines — StrangerSpace" />
+  <meta property="og:description" content="Participation rules keeping StrangerSpace kind, safe, and free of harassment or personal data." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>window.tailwind = { config: { corePlugins: { preflight: false } } };</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <canvas id="cosmos-canvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula-orb nebula-orb--one"></div>
+    <div class="nebula-orb nebula-orb--two"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="container-space nav-inner">
+        <a href="/index.html" class="brand-link"><span class="brand-name">StrangerSpace</span></a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="/index.html">Home</a></li>
+            <li><a class="nav-link" href="/receive.html">Receive</a></li>
+            <li><a class="nav-link" href="/send.html">Send</a></li>
+            <li><a class="nav-link" href="/bottle.html">Bottle</a></li>
+            <li><a class="nav-link" href="/universe.html">Universe</a></li>
+            <li><a class="nav-link" href="/about.html">About</a></li>
+          </ul>
+        </nav>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+        </button>
+      </div>
+      <div id="mobile-drawer" class="mobile-drawer">
+        <ul class="mobile-nav-list">
+          <li><a class="nav-link" href="/index.html">Home</a></li>
+          <li><a class="nav-link" href="/receive.html">Receive</a></li>
+          <li><a class="nav-link" href="/send.html">Send</a></li>
+          <li><a class="nav-link" href="/bottle.html">Bottle</a></li>
+          <li><a class="nav-link" href="/universe.html">Universe</a></li>
+          <li><a class="nav-link" href="/about.html">About</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div class="container-narrow">
+        <div class="page-intro">
+          <span class="eyebrow">🕊️ Community Care</span>
+          <h1 class="page-title">Community Guidelines</h1>
+          <p class="lead-text">Simple standards that keep StrangerSpace gentle, trustworthy, and welcoming for every visitor.</p>
+        </div>
+
+        <article class="glass-card info-panel" style="display:grid;gap:1.15rem;">
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">What Belongs Here</h2>
+            <ul class="clean-list">
+              <li>Encouragement, kindness, gentle humor, life reflections, and honest feelings written with care.</li>
+              <li>Respectful anonymous replies and Kindness Chain notes that uplift the next reader.</li>
+            </ul>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">Zero-Tolerance Content</h2>
+            <ul class="clean-list">
+              <li>Hate speech, harassment, bullying, threats, violence, or sexual exploitation.</li>
+              <li>Scams, phishing links, promotional spam, or dangerous instructions.</li>
+              <li>Doxxing or sharing personal contact information (names, phone numbers, emails, addresses, social handles).</li>
+            </ul>
+          </section>
+          <section>
+            <h2 style="font-size:1.45rem;margin:0 0 0.4rem;">Moderation &amp; Progressive Protections</h2>
+            <p style="margin:0;color:var(--text-secondary);">All messages and replies undergo automated safety screening and human moderator review before publication. Repeated spam, abuse signals, or multiple community reports trigger automatic quarantine and temporary session cooldowns.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-space">
+        <div class="footer-inner">
+          <strong class="brand-name" style="font-size:1.3rem;">StrangerSpace</strong>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="/index.html">Home</a>
+            <a href="/about.html">About</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/guidelines.html">Community Guidelines</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
